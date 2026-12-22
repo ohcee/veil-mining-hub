@@ -537,8 +537,8 @@
     border-color: var(--green);
   }
 
-  /* FastPool username helper */
-  .fastpool-formats {
+  /* Pool username helper */
+  .pool-formats {
     display: none;
     margin-top: 0.75rem;
     background: var(--bg3);
@@ -547,7 +547,7 @@
     overflow: hidden;
   }
 
-  .fastpool-formats.visible { display: block; }
+  .pool-formats.visible { display: block; }
 
   .fp-format-header {
     font-family: 'Share Tech Mono', monospace;
@@ -1055,7 +1055,7 @@
     <div class="fade-up fade-up-1">
       <div class="hero-eyebrow">PRIVACY COIN · PROOF-OF-WORK · MULTI-ALGO</div>
       <h1 class="hero-title">Mine<br><span class="accent">Veil.</span></h1>
-      <p class="hero-sub">Copy-paste ready mining commands for RandomX, ProgPoW, and SHA256D. Prebuilt Veil miners for Windows, Linux, HiveOS, and macOS. Supports FastPool, yadaminers, and solo setups.</p>
+      <p class="hero-sub">Copy-paste ready mining commands for RandomX, ProgPoW, and SHA256D. Prebuilt Veil miners for Windows, Linux, HiveOS, and macOS. Supports yadaminers, pool-pay, and solo setups.</p>
     </div>
     <div class="fade-up fade-up-2">
       <a class="stats-link" href="difficulty.html" title="View full difficulty charts">
@@ -1133,7 +1133,7 @@
             <label class="form-label" for="pool-select">POOL</label>
             <select id="pool-select" onchange="onPoolChange()">
               <option value="yadaminers">yadaminers.pl (multi-algo)</option>
-              <option value="fastpool">FastPool (RandomX only)</option>
+              <option value="poolpay">pool-pay (RandomX only)</option>
               <option value="solo">SOLO (stratum proxy)</option>
             </select>
           </div>
@@ -1168,15 +1168,12 @@
           <input type="text" id="wallet-input" placeholder="sv1q... or bv1q... address" oninput="buildCommand()">
         </div>
 
-        <!-- FastPool formats helper -->
-        <div class="fastpool-formats" id="fastpool-formats">
-          <div class="fp-format-header">FASTPOOL · BV BASECOIN ADDRESS ONLY</div>
+        <!-- Pool username formats helper -->
+        <div class="pool-formats" id="pool-formats">
+          <div class="fp-format-header">POOL-PAY · BV1Q BASECOIN ADDRESS ONLY</div>
           <div class="fp-format-list">
-            <div class="fp-format-item"><span class="fp-code">ADDRESS</span><span class="fp-desc">Basic (bv address, sv will not work)</span></div>
-            <div class="fp-format-item"><span class="fp-code">solo:ADDRESS</span><span class="fp-desc">Solo mode</span></div>
-            <div class="fp-format-item"><span class="fp-code">ADDRESS@worker</span><span class="fp-desc">Named worker</span></div>
-            <div class="fp-format-item"><span class="fp-code">ADDRESS.diff@worker</span><span class="fp-desc">Difficulty lock</span></div>
-            <div class="fp-format-item"><span class="fp-code">ADDRESS.payID@worker</span><span class="fp-desc">Payment ID</span></div>
+            <div class="fp-format-item"><span class="fp-code">ADDRESS</span><span class="fp-desc">Basic (bv1q address, sv will not work)</span></div>
+            <div class="fp-format-item"><span class="fp-code">ADDRESS+worker</span><span class="fp-desc">Named worker</span></div>
           </div>
         </div>
 
@@ -1228,19 +1225,18 @@
 
         <div class="pool-header" style="border-top:1px solid var(--border)">
           <span class="pool-dot pool-dot-blue"></span>
-          <span class="pool-name">FastPool</span>
-          <a class="pool-url" href="https://fastpool.xyz/veil-rx/" target="_blank" rel="noopener">fastpool.xyz ↗</a>
+          <span class="pool-name">pool-pay</span>
+          <a class="pool-url" href="https://veil.pool-pay.com/" target="_blank" rel="noopener">veil.pool-pay.com ↗</a>
         </div>
         <div class="pool-body">
           <div class="pool-algo-tags">
             <span class="pill pill-rx">RANDOMX ONLY</span>
           </div>
           <ul class="port-list">
-            <li class="port-item"><span class="port-desc">Low-end (diff 25k)</span><span class="port-num">:10281</span></li>
-            <li class="port-item"><span class="port-desc">Mid-end (diff 100k)</span><span class="port-num">:10282</span></li>
-            <li class="port-item"><span class="port-desc">SSL (diff 25k)</span><span class="port-num">:10285</span></li>
+            <li class="port-item"><span class="port-desc">RandomX (TLS)</span><span class="port-num">:4334</span></li>
+            <li class="port-item"><span class="port-desc">RandomX (plain TCP)</span><span class="port-num">:4333</span></li>
           </ul>
-          <div class="sw-note" style="margin-top:0.5rem">Algo: rx/veil · Password: x · bv basecoin address only</div>
+          <div class="sw-note" style="margin-top:0.5rem">Algo: rx/veil · Password: x · bv1q basecoin address only · 2% pool fee · 25 VEIL minimum payout</div>
         </div>
       </div>
     </div>
@@ -1293,6 +1289,18 @@
             </a>
           </div>
           <div class="sw-note">Rakni1988 fork. Source build.</div>
+        </div>
+        <div class="sw-section">
+          <div class="sw-algo-label">
+            <span class="sw-dot" style="background:var(--gold)"></span>
+            <span class="sw-algo-name" style="color:var(--gold)">SOLO — Straight to your node</span>
+          </div>
+          <div class="sw-links">
+            <a class="sw-link" href="https://github.com/whiskyrelaxing/legion-miner-releases/releases" target="_blank" rel="noopener">
+              <span class="sw-link-arrow">→</span> Legion Miner <span class="badge badge-testing">CLOSED SOURCE</span>
+            </a>
+          </div>
+          <div class="sw-note">Third party miner from <a href="https://www.whiskymine.io/legion-miner.html" target="_blank" rel="noopener">WhiskyMine</a>. Mines from your own Veil node with no proxy. RandomX and SHA256D (CPU) found blocks in our testnet runs, ProgPoW not tested yet. It needs your node's RPC login, so use a node with no wallet loaded.</div>
         </div>
         <div class="sw-section">
           <div class="sw-algo-label">
@@ -1361,8 +1369,8 @@
 <pre><span class="cmd-comment"># yadaminers (bv or sv address)</span>
 ./xmrig -o veil.yadaminers.pl:3335 -a rx/veil -u YOUR_ADDRESS -p x
 
-<span class="cmd-comment"># fastpool (bv address only)</span>
-./xmrig -o fastpool.xyz:10281 -a rx/veil -u YOUR_ADDRESS -p x</pre>
+<span class="cmd-comment"># pool-pay (bv1q address only)</span>
+./xmrig -o stratum+ssl://veil.pool-pay.com:4334 -a rx/veil -u YOUR_ADDRESS -p x</pre>
         <div class="build-pane-note">
           XMRig stripped down to mine Veil only — rx/veil, no dev fee, no other coins in the binary. Checksums in SHA256SUMS.txt on the <a href="https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc1" target="_blank" rel="noopener">release page</a>.
           macOS arm64 already mining live on yadaminers; <strong>Windows and Linux testers wanted</strong> — if something breaks, open an issue with your OS and CPU.
@@ -1554,9 +1562,8 @@ let currentAlgo = 'rx';
 const POOLS = {
   rx: [
     { label: 'yadaminers  :3335', value: 'yadaminers', host: 'veil.yadaminers.pl', port: '3335' },
-    { label: 'FastPool :10281 (low-end, diff 25k)', value: 'fp10281', host: 'fastpool.xyz', port: '10281', isFastPool: true },
-    { label: 'FastPool :10282 (mid-end, diff 100k)', value: 'fp10282', host: 'fastpool.xyz', port: '10282', isFastPool: true },
-    { label: 'FastPool :10285 (SSL, diff 25k)', value: 'fp10285', host: 'fastpool.xyz', port: '10285', ssl: true, isFastPool: true },
+    { label: 'pool-pay  :4334 (TLS)', value: 'poolpay', host: 'veil.pool-pay.com', port: '4334', ssl: true, bvOnly: true, workerSep: '+' },
+    { label: 'pool-pay  :4333 (plain TCP)', value: 'poolpay-tcp', host: 'veil.pool-pay.com', port: '4333', bvOnly: true, workerSep: '+' },
     { label: 'SOLO (localhost proxy)', value: 'solo', host: '127.0.0.1', port: '5555', solo: true },
   ],
   pp: [
@@ -1569,7 +1576,7 @@ const POOLS = {
   ],
 };
 
-// workerStyle: how each miner takes a worker name on non-FastPool pools
+// workerStyle: how each miner takes a worker name, unless the pool sets workerSep
 //   'rig-id'  → xmrig --rig-id NAME
 //   'dot'     → wallet.NAME as the user / in the -P url
 //   'flag-w'  → t-rex -w NAME
@@ -1647,7 +1654,12 @@ function refreshMiners() {
   });
 }
 
-function onPoolChange() { buildCommand(); }
+// the POOL menu picks that pool's first port for the current algo
+function onPoolChange() {
+  const want = document.getElementById('pool-select').value;
+  if ((POOLS[currentAlgo] || []).some(p => p.value === want)) document.getElementById('port-select').value = want;
+  buildCommand();
+}
 
 // ── BUILD COMMAND ──────────────────────────────────────────────────────────
 function buildCommand() {
@@ -1655,6 +1667,7 @@ function buildCommand() {
   const portSel  = document.getElementById('port-select');
   const pool     = poolOpts.find(p => p.value === portSel.value) || poolOpts[0];
   if (!pool) return;
+  document.getElementById('pool-select').value = pool.value.split('-')[0];
 
   const os         = document.getElementById('os-select').value;
   const minerIdx   = parseInt(document.getElementById('miner-select').value) || 0;
@@ -1675,7 +1688,7 @@ function buildCommand() {
     let user = wallet;
     let workerPart = '';
     if (worker) {
-      if (pool.isFastPool)                       user = `${wallet}@${worker}`;
+      if (pool.workerSep)                        user = `${wallet}${pool.workerSep}${worker}`;
       else if (miner.workerStyle === 'rig-id')   workerPart = ` --rig-id ${worker}`;
       else if (miner.workerStyle === 'flag-w')   workerPart = ` -w ${worker}`;
       else                                       user = `${wallet}.${worker}`;
@@ -1684,10 +1697,10 @@ function buildCommand() {
   }
 
   document.getElementById('output-pre').textContent = cmd;
-  document.getElementById('wallet-input').placeholder = pool.isFastPool
-    ? 'bv1qYourBasecoinAddress... (bv only)'
+  document.getElementById('wallet-input').placeholder = pool.bvOnly
+    ? 'bv1qYourBasecoinAddress... (bv1q only)'
     : 'sv1q... or bv1q... address';
-  document.getElementById('fastpool-formats').classList.toggle('visible', !!pool.isFastPool);
+  document.getElementById('pool-formats').classList.toggle('visible', !!pool.bvOnly);
   document.getElementById('solo-note').style.display = pool.solo ? 'block' : 'none';
 }
 

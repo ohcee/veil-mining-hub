@@ -25,11 +25,11 @@ Pages:
 
 Supports Veil mining across all three PoW algorithms:
 
-- **RandomX** (CPU) — FastPool + yadaminers
+- **RandomX** (CPU) — yadaminers + pool-pay
 - **ProgPoW** (GPU) — yadaminers
 - **SHA256D** (CPU) — yadaminers
 
-Generates a full command line with correct endpoint/ports, algo flags, OS-specific binary name, and FastPool username formats. Veil-Miner uses its single `-P` URL format, the rest use `-o -u -p`.
+Generates a full command line with correct endpoint/ports, algo flags, OS-specific binary name, and pool specific username formats. Veil-Miner uses its single `-P` URL format, the rest use `-o -u -p`.
 
 ### Difficulty Charts
 
@@ -63,26 +63,18 @@ Pool: <https://veil.yadaminers.pl/>
 | ProgPoW   | `stratum+tcp://veil.yadaminers.pl:3334` |
 | RandomX   | `stratum+tcp://veil.yadaminers.pl:3335` |
 
-### FastPool (RandomX only)
+### pool-pay (RandomX only)
 
-Pool: <https://fastpool.xyz/veil-rx/>
+Pool: <https://veil.pool-pay.com/>
 
 - Algorithm: `rx/veil` · Password: `x`
-- Basecoin (bv) address only, sv addresses will not work
+- Basecoin (bv1q) address only, sv addresses will not work
+- Worker names: `wallet_address+worker_name`
 
-| Port    | Tier |
-|---------|------|
-| `10281` | Low-end hardware (starting diff 25,000) |
-| `10282` | Mid-end hardware (starting diff 100,000) |
-| `10285` | SSL (starting diff 25,000) |
-
-FastPool username formats supported by the UI:
-
-- `wallet_address`
-- `solo:wallet_address`
-- `wallet_address@worker_name`
-- `wallet_address.diff@worker_name` (difficulty locking)
-- `wallet_address.paymentID@worker_name`
+| Port    | Connection |
+|---------|------------|
+| `4334` | TLS |
+| `4333` | Plain TCP |
 
 ---
 
