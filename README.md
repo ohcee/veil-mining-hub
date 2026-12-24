@@ -27,7 +27,7 @@ Supports Veil mining across all three PoW algorithms:
 
 - **RandomX** (CPU) — yadaminers + pool-pay + OreForge
 - **ProgPoW** (GPU) — yadaminers + The Miners Haven
-- **SHA256D** (CPU) — yadaminers
+- **SHA256D** (GPU + CPU) — yadaminers
 
 Generates a full command line with correct endpoint/ports, algo flags, OS-specific binary name, and pool specific username formats. Veil-Miner uses its single `-P` URL format, the rest use `-o -u -p`.
 
@@ -114,23 +114,25 @@ Pool: <https://theminershaven.org/coins/veil/>
 
 ### RandomX — CPU
 
-- **Veil-Miner-CPU rc1** (testing): <https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc1>
+- **Veil-Miner-CPU rc2** (testing): <https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc2>
   Prebuilt binaries for Windows, Linux, and macOS (x64 + arm64). XMRig stripped down to
   mine Veil only — rx/veil, no dev fee. macOS arm64 confirmed mining live; Windows and
   Linux testers wanted.
 - **xmrig-veil**: <https://github.com/ohcee/xmrig-veil>
   Source build. Standard XMRig does **not** support the VEIL RandomX variant.
 
-### SHA256D — CPU
+### SHA256D — GPU + CPU
 
+- **Veil-Miner-SHA v0.1.9**: <https://github.com/ohcee/Veil-Miner-SHA/releases/tag/v0.1.9>
+  Prebuilt GPU miner, NVIDIA (Windows, Linux) and AMD (Linux). No dev fee.
 - **cpuminer-opt-veil**: <https://github.com/Rakni1988/cpuminer-opt-veil>
-  Source build required.
+  CPU, source build required. Run it with `-a sha256dv`.
 
 ### Solo Mining — Stratum Proxy
 
-- **veil-node-stratum-proxy v0.1.1**: <https://github.com/ohcee/veil-node-stratum-proxy/releases/tag/v0.1.1>
-  Source only · Dec 28 2025 · No prebuilt binary yet.
-  ⚠ Testing in progress — wallet setup underway. Use at your own risk.
+- **veil-node-stratum-proxy v3.0.2**: <https://github.com/ohcee/veil-node-stratum-proxy/releases/tag/v3.0.2>
+  Prebuilt for Linux, macOS (Apple Silicon), and Windows. Serves all three algorithms.
+  For SHA256D start it with `--algos sha256d --subscribe-algo sha256d --sha256d-wire cpuminer`.
 
 Goal: strong public pools **and** encourage solo mining for decentralization.
 

@@ -1189,8 +1189,8 @@
 
         <div class="solo-callout" id="solo-note" style="display:none">
           <strong>SOLO MINING:</strong> Requires a running Veil node + stratum proxy on your machine.
-          <a href="https://github.com/ohcee/veil-node-stratum-proxy/releases/tag/v0.1.1" target="_blank" rel="noopener">veil-node-stratum-proxy v0.1.1</a> is the latest release (Dec 28 2025) — source only, no prebuilt binary yet.
-          <br><span style="color:var(--text3)">⚠ Currently being tested — wallet setup in progress. Use at your own risk.</span>
+          <a href="https://github.com/ohcee/veil-node-stratum-proxy/releases/tag/v3.0.2" target="_blank" rel="noopener">veil-node-stratum-proxy v3.0.2</a> has prebuilt binaries for Linux, macOS (Apple Silicon), and Windows.
+          <br><span style="color:var(--text3)">SHA256D solo needs wallet v1.4.4.0 or newer and extra proxy flags, see the SOLO PROXY tab below.</span>
         </div>
 
       </div>
@@ -1302,8 +1302,8 @@
             <span class="sw-algo-name" style="color:var(--rx)">RandomX — CPU</span>
           </div>
           <div class="sw-links">
-            <a class="sw-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc1" target="_blank" rel="noopener">
-              <span class="sw-link-arrow">→</span> Veil-Miner-CPU rc1 <span class="badge badge-testing">TESTING</span>
+            <a class="sw-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc2" target="_blank" rel="noopener">
+              <span class="sw-link-arrow">→</span> Veil-Miner-CPU rc2 <span class="badge badge-testing">TESTING</span>
             </a>
             <a class="sw-link" href="https://github.com/ohcee/xmrig-veil" target="_blank" rel="noopener">
               <span class="sw-link-arrow">→</span> xmrig-veil
@@ -1314,14 +1314,17 @@
         <div class="sw-section">
           <div class="sw-algo-label">
             <span class="sw-dot" style="background:var(--sha)"></span>
-            <span class="sw-algo-name" style="color:var(--sha)">SHA256D — CPU</span>
+            <span class="sw-algo-name" style="color:var(--sha)">SHA256D — GPU + CPU</span>
           </div>
           <div class="sw-links">
+            <a class="sw-link" href="https://github.com/ohcee/Veil-Miner-SHA/releases/tag/v0.1.9" target="_blank" rel="noopener">
+              <span class="sw-link-arrow">→</span> Veil-Miner-SHA v0.1.9
+            </a>
             <a class="sw-link" href="https://github.com/Rakni1988/cpuminer-opt-veil" target="_blank" rel="noopener">
               <span class="sw-link-arrow">→</span> cpuminer-opt-veil
             </a>
           </div>
-          <div class="sw-note">Rakni1988 fork. Source build.</div>
+          <div class="sw-note">Veil-Miner-SHA: prebuilt GPU miner, NVIDIA (Windows, Linux) and AMD (Linux), no dev fee. cpuminer-opt-veil: CPU, Rakni1988 fork, source build.</div>
         </div>
         <div class="sw-section">
           <div class="sw-algo-label">
@@ -1341,11 +1344,11 @@
             <span class="sw-algo-name" style="color:var(--gold)">SOLO — Stratum Proxy</span>
           </div>
           <div class="sw-links">
-            <a class="sw-link" href="https://github.com/ohcee/veil-node-stratum-proxy/releases/tag/v0.1.1" target="_blank" rel="noopener">
-              <span class="sw-link-arrow">→</span> veil-node-stratum-proxy v0.1.1
+            <a class="sw-link" href="https://github.com/ohcee/veil-node-stratum-proxy/releases/tag/v3.0.2" target="_blank" rel="noopener">
+              <span class="sw-link-arrow">→</span> veil-node-stratum-proxy v3.0.2
             </a>
           </div>
-          <div class="sw-note">Source only · Dec 28 2025 · No prebuilt binary yet.<br>⚠ Testing in progress — wallet setup underway.</div>
+          <div class="sw-note">Prebuilt for Linux, macOS (Apple Silicon), and Windows. Serves ProgPoW, RandomX, and SHA256D from your own node.</div>
         </div>
       </div>
     </div>
@@ -1363,6 +1366,7 @@
       <div class="build-tabs">
         <div class="build-tab active" onclick="showBuildTab('veilminer', this)">VEIL-MINER · GPU</div>
         <div class="build-tab" onclick="showBuildTab('xmrig', this)">VEIL-MINER-CPU</div>
+        <div class="build-tab" onclick="showBuildTab('sha', this)">VEIL-MINER-SHA</div>
         <div class="build-tab" onclick="showBuildTab('cpu', this)">CPUMINER</div>
         <div class="build-tab" onclick="showBuildTab('gpu', this)">T-REX · WILDRIG</div>
         <div class="build-tab" onclick="showBuildTab('proxy', this)">SOLO PROXY</div>
@@ -1394,10 +1398,10 @@
 
       <div class="build-pane" id="pane-xmrig">
         <div class="dl-grid">
-          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc1/xmrig-v6.25.0-veil-rc1-windows-x64.zip">⬇ Veil-Miner-CPU rc1 <span class="dl-os">WINDOWS x64</span></a>
-          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc1/xmrig-v6.25.0-veil-rc1-linux-x64.tar.gz">⬇ Veil-Miner-CPU rc1 <span class="dl-os">LINUX x64</span></a>
-          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc1/xmrig-v6.25.0-veil-rc1-macos-arm64.tar.gz">⬇ Veil-Miner-CPU rc1 <span class="dl-os">MACOS ARM64</span></a>
-          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc1/xmrig-v6.25.0-veil-rc1-macos-x64.tar.gz">⬇ Veil-Miner-CPU rc1 <span class="dl-os">MACOS x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc2/xmrig-v6.25.0-veil-rc2-windows-x64.zip">⬇ Veil-Miner-CPU rc2 <span class="dl-os">WINDOWS x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc2/xmrig-v6.25.0-veil-rc2-linux-x64.tar.gz">⬇ Veil-Miner-CPU rc2 <span class="dl-os">LINUX x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc2/xmrig-v6.25.0-veil-rc2-macos-arm64.tar.gz">⬇ Veil-Miner-CPU rc2 <span class="dl-os">MACOS ARM64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-CPU/releases/download/v6.25.0-veil-rc2/xmrig-v6.25.0-veil-rc2-macos-x64.tar.gz">⬇ Veil-Miner-CPU rc2 <span class="dl-os">MACOS x64</span></a>
         </div>
 <pre><span class="cmd-comment"># yadaminers (bv or sv address)</span>
 ./xmrig -o veil.yadaminers.pl:3335 -a rx/veil -u YOUR_ADDRESS -p x
@@ -1408,13 +1412,30 @@
 <span class="cmd-comment"># OreForge (bv1q address only)</span>
 ./xmrig -o mine.oreforge.org:3334 -a rx/veil -u YOUR_ADDRESS -p x</pre>
         <div class="build-pane-note">
-          XMRig stripped down to mine Veil only — rx/veil, no dev fee, no other coins in the binary. Checksums in SHA256SUMS.txt on the <a href="https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc1" target="_blank" rel="noopener">release page</a>.
+          XMRig stripped down to mine Veil only — rx/veil, no dev fee, no other coins in the binary. Checksums in SHA256SUMS.txt on the <a href="https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc2" target="_blank" rel="noopener">release page</a>.
           macOS arm64 already mining live on yadaminers; <strong>Windows and Linux testers wanted</strong> — if something breaks, open an issue with your OS and CPU.
           On macOS run <code style="font-family:'Share Tech Mono',monospace;font-size:0.72rem">xattr -d com.apple.quarantine xmrig</code> if Gatekeeper complains.
         </div>
         <div class="build-pane-note">
           Also available: <a href="https://github.com/ohcee/xmrig-veil" target="_blank" rel="noopener">ohcee/xmrig-veil</a>, built from source (same tree, cmake build, instructions in the repo README). Standard XMRig does <strong>not</strong> support the Veil RandomX variant.
         </div>
+      </div>
+
+      <div class="build-pane" id="pane-sha">
+        <div class="dl-grid">
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-SHA/releases/download/v0.1.9/veil-miner-sha-nvidia-windows-x64.zip">⬇ Veil-Miner-SHA v0.1.9 <span class="dl-os">NVIDIA · WINDOWS x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-SHA/releases/download/v0.1.9/veil-miner-sha-nvidia-linux-x64.tar.gz">⬇ Veil-Miner-SHA v0.1.9 <span class="dl-os">NVIDIA · LINUX x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/Veil-Miner-SHA/releases/download/v0.1.9/veil-miner-sha-amd-linux-x64.tar.gz">⬇ Veil-Miner-SHA v0.1.9 <span class="dl-os">AMD · LINUX x64</span></a>
+        </div>
+<pre><span class="cmd-comment"># NVIDIA — Linux</span>
+./run.sh -o stratum+tcp://veil.yadaminers.pl:3333 -u YOUR_ADDRESS -p x
+
+<span class="cmd-comment"># NVIDIA — Windows</span>
+run.bat -o stratum+tcp://veil.yadaminers.pl:3333 -u YOUR_ADDRESS -p x
+
+<span class="cmd-comment"># AMD — Linux</span>
+./veil-miner-sha-amd -o stratum+tcp://veil.yadaminers.pl:3333 -u YOUR_ADDRESS -p x</pre>
+        <div class="build-pane-note">SHA256D only, no dev fee. NVIDIA needs just the driver (Windows also needs the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ redistributable</a>). AMD needs an OpenCL runtime, and RDNA2 cards need <code style="font-family:'Share Tech Mono',monospace;font-size:0.72rem">HSA_OVERRIDE_GFX_VERSION=10.3.0</code> in front of the command. Checksums in SHA256SUMS.txt on the <a href="https://github.com/ohcee/Veil-Miner-SHA/releases/tag/v0.1.9" target="_blank" rel="noopener">release page</a>.</div>
       </div>
 
       <div class="build-pane" id="pane-cpu">
@@ -1424,7 +1445,10 @@ cd cpuminer-opt-veil
 ./autogen.sh
 ./configure CFLAGS="-O3 -march=native" \
   --with-curl --with-crypto
-make -j$(nproc)</pre>
+make -j$(nproc)
+
+<span class="cmd-comment"># Run it (the algo is sha256dv, plain sha256d is not Veil)</span>
+./cpuminer -a sha256dv -o stratum+tcp://veil.yadaminers.pl:3333 -u YOUR_ADDRESS -p x</pre>
         <div class="build-pane-note">Requires autoconf, libcurl-dev, libssl-dev.</div>
       </div>
 
@@ -1446,7 +1470,12 @@ make -j$(nproc)</pre>
       </div>
 
       <div class="build-pane" id="pane-proxy">
-<pre><span class="cmd-comment"># 1. veil.conf (wallet v1.4.0.0+ required)</span>
+        <div class="dl-grid">
+          <a class="dl-link" href="https://github.com/ohcee/veil-node-stratum-proxy/releases/download/v3.0.2/veilproxy-windows.zip">⬇ veilproxy v3.0.2 <span class="dl-os">WINDOWS x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/veil-node-stratum-proxy/releases/download/v3.0.2/veilproxy-linux.tar.gz">⬇ veilproxy v3.0.2 <span class="dl-os">LINUX x64</span></a>
+          <a class="dl-link" href="https://github.com/ohcee/veil-node-stratum-proxy/releases/download/v3.0.2/veilproxy-macos.tar.gz">⬇ veilproxy v3.0.2 <span class="dl-os">MACOS ARM64</span></a>
+        </div>
+<pre><span class="cmd-comment"># 1. veil.conf (wallet v1.4.0.0+ required, v1.4.4.0+ for SHA256D)</span>
 rpcuser=veil
 rpcpassword=veil
 rpcbind=127.0.0.1
@@ -1459,12 +1488,15 @@ miningaddress=&lt;basecoin address&gt;
 <span class="cmd-comment"># Get a basecoin address:
 # Settings > Advanced Options > Console > getnewbasecoinaddress</span>
 
-<span class="cmd-comment"># 2. Install proxy dependencies (Python 3 required)</span>
-pip install -r requirements.txt
+<span class="cmd-comment"># 2. Unpack the proxy download</span>
+tar xzf veilproxy-linux.tar.gz
 
-<span class="cmd-comment"># 3. Start the proxy</span>
-python3 veilproxy.py -p 5555 \
-  -n http://veil:veil@127.0.0.1:5556 -j
+<span class="cmd-comment"># 3a. Start the proxy (ProgPoW + RandomX)</span>
+./veilproxy -p 5555 -n http://veil:veil@127.0.0.1:5556 -j
+
+<span class="cmd-comment"># 3b. Or start it for SHA256D</span>
+./veilproxy -p 5555 -n http://veil:veil@127.0.0.1:5556 -j \
+  --algos sha256d --subscribe-algo sha256d --sha256d-wire cpuminer
 
 <span class="cmd-comment"># 4a. Veil-Miner ProgPoW — Linux</span>
 ./veilminer --cuda -P stratum+tcp://x@127.0.0.1:5555
@@ -1478,7 +1510,10 @@ python3 veilproxy.py -p 5555 \
   -o 127.0.0.1:5555 -u x -p x
 
 <span class="cmd-comment"># 4d. Veil-Miner-CPU RandomX — Linux</span>
-./xmrig -o 127.0.0.1:5555 -a rx/veil -u x -p x</pre>
+./xmrig -o 127.0.0.1:5555 -a rx/veil -u x -p x
+
+<span class="cmd-comment"># 4e. Veil-Miner-SHA SHA256D, NVIDIA — Linux (proxy started with 3b)</span>
+./run.sh -o stratum+tcp://127.0.0.1:5555 -u x -p x</pre>
         <div class="build-pane-note">Username and password for the proxy can be anything — <code style="font-family:'Share Tech Mono',monospace;font-size:0.7rem">-u x -p x</code> is fine. For Windows replace <code style="font-family:'Share Tech Mono',monospace;font-size:0.7rem">./</code> with the <code style="font-family:'Share Tech Mono',monospace;font-size:0.7rem">.exe</code> binary name. RandomX needs <a href="https://github.com/ohcee/Veil-Miner-CPU/releases" target="_blank" rel="noopener">Veil-Miner-CPU</a> or <a href="https://github.com/ohcee/xmrig-veil" target="_blank" rel="noopener">xmrig-veil</a> — standard XMRig does not support Veil.</div>
       </div>
     </div>
@@ -1652,9 +1687,16 @@ const MINERS = {
     ],
   },
   sha: {
-    linux:   [{ label: 'cpuminer-opt-veil', bin: './cpuminer', flag: '-a sha256d', workerStyle: 'dot' }],
-    macos:   [{ label: 'cpuminer-opt-veil', bin: './cpuminer', flag: '-a sha256d', workerStyle: 'dot' }],
-    windows: [{ label: 'cpuminer-opt-veil', bin: 'cpuminer.exe', flag: '-a sha256d', workerStyle: 'dot' }],
+    linux:   [
+      { label: 'Veil-Miner-SHA (NVIDIA)', bin: './run.sh',             workerStyle: 'dot' },
+      { label: 'Veil-Miner-SHA (AMD)',    bin: './veil-miner-sha-amd', workerStyle: 'dot' },
+      { label: 'cpuminer-opt-veil (CPU)', bin: './cpuminer', flag: '-a sha256dv', workerStyle: 'dot' },
+    ],
+    macos:   [{ label: 'cpuminer-opt-veil (CPU)', bin: './cpuminer', flag: '-a sha256dv', workerStyle: 'dot' }],
+    windows: [
+      { label: 'Veil-Miner-SHA (NVIDIA)', bin: 'run.bat', workerStyle: 'dot' },
+      { label: 'cpuminer-opt-veil (CPU)', bin: 'cpuminer.exe', flag: '-a sha256dv', workerStyle: 'dot' },
+    ],
   },
 };
 
@@ -1732,7 +1774,7 @@ function buildCommand() {
       else if (miner.workerStyle === 'flag-w')   workerPart = ` -w ${worker}`;
       else                                       user = `${wallet}.${worker}`;
     }
-    cmd = `${miner.bin} ${algo} -o ${proto}://${pool.host}:${pool.port} -u ${user} -p x${workerPart}`;
+    cmd = `${miner.bin}${algo ? " " + algo : ""} -o ${proto}://${pool.host}:${pool.port} -u ${user} -p x${workerPart}`;
   }
 
   document.getElementById('output-pre').textContent = cmd;
