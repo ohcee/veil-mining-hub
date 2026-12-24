@@ -1055,7 +1055,7 @@
     <div class="fade-up fade-up-1">
       <div class="hero-eyebrow">PRIVACY COIN · PROOF-OF-WORK · MULTI-ALGO</div>
       <h1 class="hero-title">Mine<br><span class="accent">Veil.</span></h1>
-      <p class="hero-sub">Copy-paste ready mining commands for RandomX, ProgPoW, and SHA256D. Prebuilt Veil miners for Windows, Linux, HiveOS, and macOS. Supports yadaminers, pool-pay, and solo setups.</p>
+      <p class="hero-sub">Copy-paste ready mining commands for RandomX, ProgPoW, and SHA256D. Prebuilt Veil miners for Windows, Linux, HiveOS, and macOS. Supports yadaminers, pool-pay, OreForge, The Miners Haven, and solo setups.</p>
     </div>
     <div class="fade-up fade-up-2">
       <a class="stats-link" href="difficulty.html" title="View full difficulty charts">
@@ -1134,6 +1134,8 @@
             <select id="pool-select" onchange="onPoolChange()">
               <option value="yadaminers">yadaminers.pl (multi-algo)</option>
               <option value="poolpay">pool-pay (RandomX only)</option>
+              <option value="oreforge">OreForge (RandomX)</option>
+              <option value="minershaven">The Miners Haven (ProgPoW only)</option>
               <option value="solo">SOLO (stratum proxy)</option>
             </select>
           </div>
@@ -1170,10 +1172,10 @@
 
         <!-- Pool username formats helper -->
         <div class="pool-formats" id="pool-formats">
-          <div class="fp-format-header">POOL-PAY · BV1Q BASECOIN ADDRESS ONLY</div>
+          <div class="fp-format-header"><span id="fp-pool">POOL-PAY</span> · BV1Q BASECOIN ADDRESS ONLY</div>
           <div class="fp-format-list">
             <div class="fp-format-item"><span class="fp-code">ADDRESS</span><span class="fp-desc">Basic (bv1q address, sv will not work)</span></div>
-            <div class="fp-format-item"><span class="fp-code">ADDRESS+worker</span><span class="fp-desc">Named worker</span></div>
+            <div class="fp-format-item"><span class="fp-code" id="fp-worker">ADDRESS+worker</span><span class="fp-desc" id="fp-worker-desc">Named worker</span></div>
           </div>
         </div>
 
@@ -1237,6 +1239,37 @@
             <li class="port-item"><span class="port-desc">RandomX (plain TCP)</span><span class="port-num">:4333</span></li>
           </ul>
           <div class="sw-note" style="margin-top:0.5rem">Algo: rx/veil · Password: x · bv1q basecoin address only · 2% pool fee · 25 VEIL minimum payout</div>
+        </div>
+
+        <div class="pool-header" style="border-top:1px solid var(--border)">
+          <span class="pool-dot pool-dot-blue"></span>
+          <span class="pool-name">OreForge</span>
+          <a class="pool-url" href="https://veilrx.oreforge.org/" target="_blank" rel="noopener">veilrx.oreforge.org ↗</a>
+        </div>
+        <div class="pool-body">
+          <div class="pool-algo-tags">
+            <span class="pill pill-rx">RANDOMX</span>
+          </div>
+          <ul class="port-list">
+            <li class="port-item"><span class="port-desc">RandomX · mine.oreforge.org</span><span class="port-num">:3334</span></li>
+          </ul>
+          <div class="sw-note" style="margin-top:0.5rem">Algo: rx/veil · Password: x · bv1q basecoin address only · Workers: ADDRESS.worker (a + gets you a 10 minute ban)</div>
+        </div>
+
+        <div class="pool-header" style="border-top:1px solid var(--border)">
+          <span class="pool-dot pool-dot-blue"></span>
+          <span class="pool-name">The Miners Haven</span>
+          <a class="pool-url" href="https://theminershaven.org/coins/veil/" target="_blank" rel="noopener">theminershaven.org ↗</a>
+        </div>
+        <div class="pool-body">
+          <div class="pool-algo-tags">
+            <span class="pill pill-pp">PROGPOW ONLY</span>
+          </div>
+          <ul class="port-list">
+            <li class="port-item"><span class="port-desc">ProgPoW · PPLNS</span><span class="port-num">:3851</span></li>
+            <li class="port-item"><span class="port-desc">ProgPoW · solo</span><span class="port-num">:3861</span></li>
+          </ul>
+          <div class="sw-note" style="margin-top:0.5rem">Europe server · Password: x · Use a bv1q basecoin address · 2% pool fee · 10 VEIL minimum payout</div>
         </div>
       </div>
     </div>
@@ -1370,7 +1403,10 @@
 ./xmrig -o veil.yadaminers.pl:3335 -a rx/veil -u YOUR_ADDRESS -p x
 
 <span class="cmd-comment"># pool-pay (bv1q address only)</span>
-./xmrig -o stratum+ssl://veil.pool-pay.com:4334 -a rx/veil -u YOUR_ADDRESS -p x</pre>
+./xmrig -o stratum+ssl://veil.pool-pay.com:4334 -a rx/veil -u YOUR_ADDRESS -p x
+
+<span class="cmd-comment"># OreForge (bv1q address only)</span>
+./xmrig -o mine.oreforge.org:3334 -a rx/veil -u YOUR_ADDRESS -p x</pre>
         <div class="build-pane-note">
           XMRig stripped down to mine Veil only — rx/veil, no dev fee, no other coins in the binary. Checksums in SHA256SUMS.txt on the <a href="https://github.com/ohcee/Veil-Miner-CPU/releases/tag/v6.25.0-veil-rc1" target="_blank" rel="noopener">release page</a>.
           macOS arm64 already mining live on yadaminers; <strong>Windows and Linux testers wanted</strong> — if something breaks, open an issue with your OS and CPU.
@@ -1562,12 +1598,15 @@ let currentAlgo = 'rx';
 const POOLS = {
   rx: [
     { label: 'yadaminers  :3335', value: 'yadaminers', host: 'veil.yadaminers.pl', port: '3335' },
-    { label: 'pool-pay  :4334 (TLS)', value: 'poolpay', host: 'veil.pool-pay.com', port: '4334', ssl: true, bvOnly: true, workerSep: '+' },
-    { label: 'pool-pay  :4333 (plain TCP)', value: 'poolpay-tcp', host: 'veil.pool-pay.com', port: '4333', bvOnly: true, workerSep: '+' },
+    { label: 'pool-pay  :4334 (TLS)', value: 'poolpay', host: 'veil.pool-pay.com', port: '4334', ssl: true, bvOnly: true, workerSep: '+', name: 'pool-pay' },
+    { label: 'pool-pay  :4333 (plain TCP)', value: 'poolpay-tcp', host: 'veil.pool-pay.com', port: '4333', bvOnly: true, workerSep: '+', name: 'pool-pay' },
+    { label: 'OreForge  :3334', value: 'oreforge', host: 'mine.oreforge.org', port: '3334', bvOnly: true, workerSep: '.', name: 'OreForge' },
     { label: 'SOLO (localhost proxy)', value: 'solo', host: '127.0.0.1', port: '5555', solo: true },
   ],
   pp: [
     { label: 'yadaminers  :3334', value: 'yadaminers', host: 'veil.yadaminers.pl', port: '3334' },
+    { label: 'The Miners Haven  :3851 (PPLNS)', value: 'minershaven', host: 'theminershaven.org', port: '3851', bvHint: true, workerSep: '.' },
+    { label: 'The Miners Haven  :3861 (solo)', value: 'minershaven-solo', host: 'theminershaven.org', port: '3861', bvHint: true, workerSep: '.' },
     { label: 'SOLO (localhost proxy)', value: 'solo', host: '127.0.0.1', port: '5555', solo: true },
   ],
   sha: [
@@ -1699,8 +1738,14 @@ function buildCommand() {
   document.getElementById('output-pre').textContent = cmd;
   document.getElementById('wallet-input').placeholder = pool.bvOnly
     ? 'bv1qYourBasecoinAddress... (bv1q only)'
+    : pool.bvHint ? 'bv1qYourBasecoinAddress...'
     : 'sv1q... or bv1q... address';
   document.getElementById('pool-formats').classList.toggle('visible', !!pool.bvOnly);
+  if (pool.bvOnly) {
+    document.getElementById('fp-pool').textContent = pool.name.toUpperCase();
+    document.getElementById('fp-worker').textContent = `ADDRESS${pool.workerSep}worker`;
+    document.getElementById('fp-worker-desc').textContent = pool.workerSep === '+' ? 'Named worker' : 'Named worker (never use +, the pool bans it)';
+  }
   document.getElementById('solo-note').style.display = pool.solo ? 'block' : 'none';
 }
 

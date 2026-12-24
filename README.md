@@ -25,8 +25,8 @@ Pages:
 
 Supports Veil mining across all three PoW algorithms:
 
-- **RandomX** (CPU) — yadaminers + pool-pay
-- **ProgPoW** (GPU) — yadaminers
+- **RandomX** (CPU) — yadaminers + pool-pay + OreForge
+- **ProgPoW** (GPU) — yadaminers + The Miners Haven
 - **SHA256D** (CPU) — yadaminers
 
 Generates a full command line with correct endpoint/ports, algo flags, OS-specific binary name, and pool specific username formats. Veil-Miner uses its single `-P` URL format, the rest use `-o -u -p`.
@@ -75,6 +75,28 @@ Pool: <https://veil.pool-pay.com/>
 |---------|------------|
 | `4334` | TLS |
 | `4333` | Plain TCP |
+
+### OreForge (RandomX)
+
+Pool: <https://veilrx.oreforge.org/>
+
+- Endpoint: `stratum+tcp://mine.oreforge.org:3334`
+- Algorithm: `rx/veil` · Password: `x`
+- Basecoin (bv1q) address only, sv addresses will not work
+- Worker names: `wallet_address.worker_name`. Never use `+`, the pool answers it with a 10 minute ban
+
+### The Miners Haven (ProgPoW only)
+
+Pool: <https://theminershaven.org/coins/veil/>
+
+- Password: `x` · 2% fee · 10 VEIL minimum payout
+- Use a basecoin (bv1q) address
+- Worker names: `wallet_address.worker_name`
+
+| Mode | Endpoint |
+|------|----------|
+| PPLNS | `stratum+tcp://theminershaven.org:3851` |
+| Solo  | `stratum+tcp://theminershaven.org:3861` |
 
 ---
 
